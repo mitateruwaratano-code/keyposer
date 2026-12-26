@@ -127,10 +127,10 @@ async function playNotes(midiNotes, duration = 1.3, stagger = 0) {
   });
 }
 function previewChord(degree, voicing) {
-  playNotes(currentChord(degree, voicing), .85, state.mode === 'arp' ? .16 : 0);
+  playNotes(currentChord(degree, voicing), 1.45, state.mode === 'arp' ? .16 : 0);
 }
 function playSelectedChord() {
-  playNotes(currentChord(), state.mode === 'arp' ? .65 : 1.3, state.mode === 'arp' ? .18 : 0);
+  playNotes(currentChord(), state.mode === 'arp' ? 1.05 : 2.4, state.mode === 'arp' ? .18 : 0);
 }
 $('playChord').addEventListener('click', playSelectedChord);
 $('modeToggle').addEventListener('click', () => {
