@@ -130,7 +130,7 @@ function previewChord(degree, voicing) {
   playNotes(currentChord(degree, voicing), 1.45, state.mode === 'arp' ? .16 : 0);
 }
 function previewScale(scale) {
-  const notes = SCALE_INTERVALS[scale].map(interval => 60 + state.root + interval);
+  const notes = [...SCALE_INTERVALS[scale], 12].map(interval => 60 + state.root + interval);
   playNotes(notes, .52, .14);
 }
 function playSelectedChord() {
