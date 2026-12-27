@@ -129,6 +129,10 @@ async function playNotes(midiNotes, duration = 1.3, stagger = 0) {
 function previewChord(degree, voicing) {
   playNotes(currentChord(degree, voicing), 1.45, state.mode === 'arp' ? .16 : 0);
 }
+function previewScale(scale) {
+  const notes = SCALE_INTERVALS[scale].map(interval => 60 + state.root + interval);
+  playNotes(notes, .52, .14);
+}
 function playSelectedChord() {
   playNotes(currentChord(), state.mode === 'arp' ? 1.05 : 2.4, state.mode === 'arp' ? .18 : 0);
 }
@@ -138,7 +142,10 @@ $('modeToggle').addEventListener('click', () => {
   $('modeToggle').classList.toggle('is-arp', state.mode === 'arp');
   $('modeToggle').setAttribute('aria-checked', state.mode === 'arp');
 });
-document.querySelectorAll('.scale-button').forEach(button => button.addEventListener('click', () => { state.scale = button.dataset.scale; document.querySelectorAll('.scale-button').forEach(item => item.classList.toggle('is-active', item === button)); render(); }));
+document.querySelectorAll('.scale-button').forEach(button => {
+  button.addEventListener('click', () => { state.scale = button.dataset.scale; document.querySelectorAll('.scale-button').forEach(item => item.classList.toggle('is-active', item === button)); render(); });
+  bindHoverPreview(button, () => previewScale(button.dataset.scale));
+});
 // ホバー試聴を最初のクリックなしで始められるよう、先に音声コンテキストを準備する。
 // ブラウザが一時停止した場合も、ホバー時のplayNotes内でresumeを再試行する。
 try { ensureAudio(); } catch (error) { /* Audio API非対応環境ではクリック時に再試行 */ }
